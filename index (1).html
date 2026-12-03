@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مگس | محمد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;800&display=swap" rel="stylesheet">
+<style>
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  background:radial-gradient(ellipse at 50% 25%,#2d2447 0%,#14101f 55%,#07060c 100%);
+  font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;color:#f3eefc;
+}
+.dust{position:fixed;border-radius:50%;background:rgba(255,230,180,.55);filter:blur(1px);pointer-events:none;animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(0) translateX(0);opacity:0}15%{opacity:.7}85%{opacity:.5}to{transform:translateY(-110vh) translateX(40px);opacity:0}}
+#shadowwrap{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;
+  filter:drop-shadow(0 26px 10px rgba(0,0,0,.55));will-change:transform}
+#fly{width:100%;height:100%;display:block;overflow:visible}
+.wing{transform-box:view-box;animation:flapL .045s ease-in-out infinite alternate}
+.wing.r{animation-name:flapR}
+@keyframes flapL{from{transform:rotate(-16deg) scaleX(1)}to{transform:rotate(8deg) scaleX(.82)}}
+@keyframes flapR{from{transform:rotate(16deg) scaleX(1)}to{transform:rotate(-8deg) scaleX(.82)}}
+.body{animation:bob .09s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-.8px)}to{transform:translateY(.8px)}}
+.leg{transform-box:view-box;animation:dangle .12s ease-in-out infinite alternate}
+@keyframes dangle{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+/* resting: wings fold slowly, front legs rub */
+#fly.rest .wing{animation-duration:1.6s;animation-name:restL}
+#fly.rest .wing.r{animation-name:restR}
+@keyframes restL{from{transform:rotate(14deg) scaleX(.9)}to{transform:rotate(16deg) scaleX(.9)}}
+@keyframes restR{from{transform:rotate(-14deg) scaleX(.9)}to{transform:rotate(-16deg) scaleX(.9)}}
+#fly.rest .body{animation-duration:.5s}
+#fly.rest .front{transform-origin:50px 40px;animation:rub .22s ease-in-out infinite alternate}
+#fly.rest .front.r{animation-direction:alternate-reverse}
+@keyframes rub{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+footer{position:fixed;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));text-align:center;padding:0 16px}
+footer span{
+  font-size:clamp(24px,6.2vw,46px);font-weight:800;letter-spacing:0;
+  background:linear-gradient(90deg,#ffd27a,#ff7ab8,#8ea2ff,#ffd27a);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite;filter:drop-shadow(0 0 14px rgba(255,140,200,.35));
+}
+@keyframes shine{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){.dust{display:none}}
+</style>
+</head>
+<body>
+<div id="shadowwrap">
+<svg id="fly" viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <radialGradient id="eye" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ff6a4d"/><stop offset=".55" stop-color="#b3141a"/><stop offset="1" stop-color="#4a0508"/></radialGradient>
+    <radialGradient id="abd" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#4a5560"/><stop offset=".6" stop-color="#1c2128"/><stop offset="1" stop-color="#0a0c0f"/></radialGradient>
+    <radialGradient id="tho" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#6b7480"/><stop offset=".6" stop-color="#2a3038"/><stop offset="1" stop-color="#0d0f12"/></radialGradient>
+    <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f3ff" stop-opacity=".75"/><stop offset=".5" stop-color="#bcd6ee" stop-opacity=".35"/><stop offset="1" stop-color="#f5e6ff" stop-opacity=".5"/></linearGradient>
+  </defs>
+  <!-- wings -->
+  <g class="wing" style="transform-origin:45px 42px">
+    <path d="M45 42 C30 36 6 38 4 62 C3 78 28 70 45 46 Z" fill="url(#wg)" stroke="#9fb8d0" stroke-width=".6"/>
+    <path d="M45 42 C30 46 14 52 7 62 M45 43 C32 50 22 58 14 68 M44 40 C30 40 14 42 6 50" stroke="#7f9bb5" stroke-width=".5" fill="none" opacity=".8"/>
+  </g>
+  <g class="wing r" style="transform-origin:55px 42px">
+    <path d="M55 42 C70 36 94 38 96 62 C97 78 72 70 55 46 Z" fill="url(#wg)" stroke="#9fb8d0" stroke-width=".6"/>
+    <path d="M55 42 C70 46 86 52 93 62 M55 43 C68 50 78 58 86 68 M56 40 C70 40 86 42 94 50" stroke="#7f9bb5" stroke-width=".5" fill="none" opacity=".8"/>
+  </g>
+  <g class="body">
+    <!-- legs -->
+    <g stroke="#15181c" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="front" d="M45 36 L38 30 L36 22"/>
+      <path class="front r" d="M55 36 L62 30 L64 22"/>
+      <path class="leg" d="M44 46 L32 48 L26 58" style="transform-origin:44px 46px"/>
+      <path class="leg" d="M56 46 L68 48 L74 58" style="transform-origin:56px 46px"/>
+      <path class="leg" d="M46 52 L36 62 L38 76" style="transform-origin:46px 52px"/>
+      <path class="leg" d="M54 52 L64 62 L62 76" style="transform-origin:54px 52px"/>
+    </g>
+    <!-- abdomen -->
+    <ellipse cx="50" cy="70" rx="13.5" ry="20" fill="url(#abd)"/>
+    <path d="M37.5 64 Q50 69 62.5 64 M37 72 Q50 78 63 72 M38.5 80 Q50 85 61.5 80" stroke="#6f7a86" stroke-width="1" fill="none" opacity=".7"/>
+    <g stroke="#2b3139" stroke-width=".7" stroke-linecap="round">
+      <path d="M40 76l-3 2M60 76l3 2M42 84l-2 3M58 84l2 3M50 90v4"/>
+    </g>
+    <ellipse cx="45" cy="60" rx="3.5" ry="7" fill="#fff" opacity=".12"/>
+    <!-- thorax -->
+    <ellipse cx="50" cy="44" rx="12.5" ry="13.5" fill="url(#tho)"/>
+    <path d="M46 33v22M50 32v24M54 33v22" stroke="#05070a" stroke-width="1.6" opacity=".75"/>
+    <ellipse cx="45" cy="39" rx="3.2" ry="5" fill="#fff" opacity=".14"/>
+    <!-- head -->
+    <ellipse cx="50" cy="27" rx="11" ry="9.5" fill="#2a3038"/>
+    <ellipse cx="41.5" cy="25" rx="7" ry="8" fill="url(#eye)"/>
+    <ellipse cx="58.5" cy="25" rx="7" ry="8" fill="url(#eye)"/>
+    <ellipse cx="39.5" cy="21.5" rx="2" ry="2.6" fill="#fff" opacity=".6"/>
+    <ellipse cx="56.5" cy="21.5" rx="2" ry="2.6" fill="#fff" opacity=".6"/>
+    <path d="M50 34 L50 40" stroke="#4a3a2a" stroke-width="2.4" stroke-linecap="round" opacity=".0"/>
+    <path d="M47 18 Q46 13 43 12 M53 18 Q54 13 57 12" stroke="#15181c" stroke-width="1" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
+</div>
+<footer><span>محمد مششش</span></footer>
+<script>
+(function(){
+  // floating dust
+  for(var i=0;i<22;i++){
+    var d=document.createElement('div');d.className='dust';
+    var s=1+Math.random()*3;
+    d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+Math.random()*100+'vw;top:'+(60+Math.random()*50)+'vh;animation-duration:'+(14+Math.random()*18)+'s;animation-delay:-'+Math.random()*20+'s';
+    document.body.appendChild(d);
+  }
+  var w=document.getElementById('shadowwrap'),svg=document.getElementById('fly');
+  var x=innerWidth/2,y=innerHeight/2.4,tx=x,ty=y,vx=0,vy=0,ang=0,pause=0;
+  function pick(){tx=50+Math.random()*(innerWidth-100);ty=50+Math.random()*(innerHeight-190);}
+  pick();
+  function step(){
+    var dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy);
+    if(pause>0){
+      pause--;vx*=.8;vy*=.8;
+      if(pause===0){svg.classList.remove('rest');pick();}
+    }else{
+      if(dist<30){
+        if(Math.random()<.45){pause=70+Math.random()*110;svg.classList.add('rest');}
+        else pick();
+      }
+      var s=.14;
+      vx+=(dx/(dist||1))*s+(Math.random()-.5)*1.1;
+      vy+=(dy/(dist||1))*s+(Math.random()-.5)*1.1;
+      vx*=.93;vy*=.93;
+    }
+    x+=vx;y+=vy;
+    x=Math.max(30,Math.min(innerWidth-30,x));
+    y=Math.max(30,Math.min(innerHeight-120,y));
+    if(Math.hypot(vx,vy)>.5){
+      var a=Math.atan2(vy,vx)*180/Math.PI+90,da=((a-ang+540)%360)-180;
+      ang+=da*.12;
+    }
+    w.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+    svg.style.transform='rotate('+ang.toFixed(1)+'deg)';
+    requestAnimationFrame(step);
+  }
+  addEventListener('resize',pick);
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
